@@ -1,0 +1,50 @@
+{% extends 'mailing/base.html' %}
+
+{% block title %}Детали рассылки{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h1 style="margin: 5px">Детали рассылки</h1>
+    <p><strong>Дата начала:</strong> {{ mailing.start_time }}</p>
+    <p><strong>Дата окончания:</strong> {{ mailing.end_time }}</p>
+    <p><strong>Статус:</strong> {{ mailing.get_status_display }}</p>
+    <p><strong>Сообщение:</strong> {{ mailing.message.subject }}</p>
+    <p><strong>Получатели:</strong></p>
+    <ul>
+        {% for recipient in mailing.recipients.all %}
+        <li>{{ recipient.full_name }} ({{ recipient.email }})</li>
+        {% endfor %}
+    </ul>
+
+    <!-- Кнопка для запуска рассылки -->
+    {% if mailing.status != 'started' %}
+    <form method="post" action="{% url 'mailing_app:mailing_detail' mailing.pk %}">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-primary">Запустить рассылку</button>
+    </form>
+    {% else %}
+    <p class="text-success">Рассылка уже была запущена.</p>
+    {% endif %}
+
+    <!-- История попыток отправки -->
+    <h2>История попыток</h2>
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Дата и время</th>
+                <th>Статус</th>
+                <th>Ответ сервера</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for attempt in mailing.attempt_set.all %}
+            <tr>
+                <td>{{ attempt.attempt_time }}</td>
+                <td>{{ attempt.get_status_display }}</td>
+                <td>{{ attempt.server_response }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

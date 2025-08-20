@@ -1,0 +1,36 @@
+{% extends 'mailing/base.html' %}
+
+{% block title %}Список рассылок{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h1 style="margin: 5px">Список рассылок</h1>
+    <a href="{% url 'mailing_app:mailing_create' %}" class="btn btn-primary mb-3">Создать рассылку</a>
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Дата начала</th>
+                <th>Дата окончания</th>
+                <th>Статус</th>
+                <th>Сообщение</th>
+                <th>Действия</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for mailing in mailings %}
+            <tr>
+                <td>{{ mailing.start_time }}</td>
+                <td>{{ mailing.end_time }}</td>
+                <td>{{ mailing.get_status_display }}</td>
+                <td>{{ mailing.message.subject }}</td>
+                <td>
+                    <a href="{% url 'mailing_app:mailing_detail' mailing.pk %}" class="btn btn-sm btn-info">Подробнее</a>
+                    <a href="{% url 'mailing_app:mailing_edit' mailing.pk %}" class="btn btn-sm btn-warning">Редактировать</a>
+                    <a href="{% url 'mailing_app:mailing_delete' mailing.pk %}" class="btn btn-sm btn-danger">Удалить</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

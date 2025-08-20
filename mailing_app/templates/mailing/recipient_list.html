@@ -1,0 +1,33 @@
+{% extends 'mailing/base.html' %}
+
+{% block title %}Список клиентов{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h1 style="margin: 5px">Список клиентов</h1>
+    <a href="{% url 'mailing_app:recipient_create' %}" class="btn btn-primary mb-3">Добавить клиента</a>
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Ф. И. О.</th>
+                <th>Email</th>
+                <th>Комментарий</th>
+                <th>Действия</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for recipient in recipient_list %}
+            <tr>
+                <td>{{ recipient.full_name }}</td>
+                <td>{{ recipient.email }}</td>
+                <td>{{ recipient.comment }}</td>
+                <td>
+                    <a href="{% url 'mailing_app:recipient_edit' recipient.pk %}" class="btn btn-sm btn-warning">Редактировать</a>
+                    <a href="{% url 'mailing_app:recipient_delete' recipient.pk %}" class="btn btn-sm btn-danger">Удалить</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

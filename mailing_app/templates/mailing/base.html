@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Управление рассылками{% endblock %}</title>
+    <!-- Подключение Bootstrap CSS -->
+    <link href="/static/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            padding-top: 60px; /* Отступ для фиксированной навигационной панели */
+        }
+        .navbar {
+            margin-bottom: 20px;
+        }
+        .footer {
+            background-color: #f8f9fa;
+            padding: 20px 0;
+            margin-top: 40px;
+            text-align: center;
+        }
+    </style>
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+    <!-- Навигационная панель -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-light fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="{% url 'mailing_app:home' %}">Управление рассылками</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav">
+                     {% if user.is_authenticated %}
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'mailing_app:recipient_list' %}">Клиенты</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'mailing_app:message_list' %}">Сообщения</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'mailing_app:mailing_list' %}">Рассылки</a>
+                    </li>
+                </ul>
+            </div>
+            <form method="post" action="{% url 'users:logout' %}">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-primary" style="margin: 10px">Выйти</button>
+            </form>
+            {% else %}
+            <a href="{% url 'users:login' %}" class="btn btn-primary" style="margin: 10px">Вход</a>
+            <a href="{% url 'users:register' %}" class="btn btn-primary" style="margin: 10px">Регистрация</a>
+            {% endif %}
+        </div>
+    </nav>
+
+    <!-- Основное содержимое страницы -->
+    <div class="container">
+        {% block content %}
+        <!-- Содержимое страницы будет здесь -->
+        {% endblock %}
+    </div>
+
+    <!-- Подключение JS -->
+    <script src="/static/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

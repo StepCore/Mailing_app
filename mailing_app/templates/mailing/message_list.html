@@ -1,0 +1,31 @@
+{% extends 'mailing/base.html' %}
+
+{% block title %}Список сообщений{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h1 style="margin: 5px">Список сообщений</h1>
+    <a href="{% url 'mailing_app:message_form' %}" class="btn btn-primary mb-3">Добавить сообщение</a>
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Тема</th>
+                <th>Тело письма</th>
+                <th>Действия</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for message in message_list %}
+            <tr>
+                <td>{{ message.subject }}</td>
+                <td>{{ message.body|truncatechars:50 }}</td>
+                <td>
+                    <a href="{% url 'mailing_app:message_edit' message.pk %}" class="btn btn-sm btn-warning">Редактировать</a>
+                    <a href="{% url 'mailing_app:message_delete' message.pk %}" class="btn btn-sm btn-danger">Удалить</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}
