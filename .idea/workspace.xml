@@ -4,38 +4,8 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="9d54b44e-4255-4c4a-88d9-62e8cd7c2ee1" name="Changes" comment="">
+    <list default="true" id="9d54b44e-4255-4c4a-88d9-62e8cd7c2ee1" name="Changes" comment="first commit">
       <change afterPath="$PROJECT_DIR$/.env" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.env.sample" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/inspectionProfiles/Project_Default.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/inspectionProfiles/profiles_settings.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/mailing_app.iml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/modules.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/vcs.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/mailing_app/forms.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/mailing_app/management/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/mailing_app/management/commands/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/mailing_app/management/commands/send_mailings.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/mailing_app/templates/mailing/base.html" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/mailing_app/templates/mailing/home.html" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/mailing_app/templates/mailing/mailing_confirm_delete.html" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/mailing_app/templates/mailing/mailing_detail.html" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/mailing_app/templates/mailing/mailing_form.html" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/mailing_app/templates/mailing/mailing_list.html" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/mailing_app/templates/mailing/message_confirm_delete.html" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/mailing_app/templates/mailing/message_form.html" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/mailing_app/templates/mailing/message_list.html" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/mailing_app/templates/mailing/recipient_confirm_delete.html" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/mailing_app/templates/mailing/recipient_form.html" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/mailing_app/templates/mailing/recipient_list.html" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/mailing_app/urls.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/mailing_app/utils.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/users/forms.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/users/templates/login.html" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/users/templates/users/user_form.html" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/users/urls.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -124,6 +94,19 @@
       <option name="presentableId" value="Default" />
       <updated>1741417414841</updated>
     </task>
+    <task id="LOCAL-00001" summary="first commit">
+      <option name="closed" value="true" />
+      <created>1755708313516</created>
+      <option name="number" value="00001" />
+      <option name="presentableId" value="LOCAL-00001" />
+      <option name="project" value="LOCAL" />
+      <updated>1755708313516</updated>
+    </task>
+    <option name="localTasksCounter" value="2" />
     <servers />
+  </component>
+  <component name="VcsManagerConfiguration">
+    <MESSAGE value="first commit" />
+    <option name="LAST_COMMIT_MESSAGE" value="first commit" />
   </component>
 </project>
