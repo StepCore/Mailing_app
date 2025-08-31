@@ -24,9 +24,19 @@
                 <td>{{ mailing.get_status_display }}</td>
                 <td>{{ mailing.message.subject }}</td>
                 <td>
-                    <a href="{% url 'mailing_app:mailing_detail' mailing.pk %}" class="btn btn-sm btn-info">Подробнее</a>
-                    <a href="{% url 'mailing_app:mailing_edit' mailing.pk %}" class="btn btn-sm btn-warning">Редактировать</a>
-                    <a href="{% url 'mailing_app:mailing_delete' mailing.pk %}" class="btn btn-sm btn-danger">Удалить</a>
+                    <div class="d-flex flex-wrap">
+                    <a href="{% url 'mailing_app:mailing_detail' mailing.pk %}" class="btn btn-sm btn-info me-2">Подробнее</a>
+                    <a href="{% url 'mailing_app:mailing_delete' mailing.pk %}" class="btn btn-sm btn-danger me-2">Удалить</a>
+                    <!-- Кнопка для запуска рассылки -->
+                    {% if mailing.status != 'started' %}
+                    <form method="post" action="{% url 'mailing_app:mailing_detail' mailing.pk %}">
+                        {% csrf_token %}
+                        <button class="btn btn-sm btn-success me-2">Запустить рассылку</button>
+                    </form>
+                    {% else %}
+                    <a style="color: green;">Рассылка уже была запущена.</a>
+                    {% endif %}
+                    </div>
                 </td>
             </tr>
             {% endfor %}

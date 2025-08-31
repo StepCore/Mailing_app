@@ -5,6 +5,7 @@
 {% block content %}
 <div class="container">
     <h1 style="margin: 5px">Детали рассылки</h1>
+    <a href="{% url 'mailing_app:mailing_edit' mailing.pk %}" class="btn btn-sm btn-warning me-2">Редактировать рассылку</a>
     <p><strong>Дата начала:</strong> {{ mailing.start_time }}</p>
     <p><strong>Дата окончания:</strong> {{ mailing.end_time }}</p>
     <p><strong>Статус:</strong> {{ mailing.get_status_display }}</p>
@@ -15,16 +16,6 @@
         <li>{{ recipient.full_name }} ({{ recipient.email }})</li>
         {% endfor %}
     </ul>
-
-    <!-- Кнопка для запуска рассылки -->
-    {% if mailing.status != 'started' %}
-    <form method="post" action="{% url 'mailing_app:mailing_detail' mailing.pk %}">
-        {% csrf_token %}
-        <button type="submit" class="btn btn-primary">Запустить рассылку</button>
-    </form>
-    {% else %}
-    <p class="text-success">Рассылка уже была запущена.</p>
-    {% endif %}
 
     <!-- История попыток отправки -->
     <h2>История попыток</h2>
