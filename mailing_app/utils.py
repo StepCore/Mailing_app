@@ -1,5 +1,6 @@
 from django.core.mail import send_mail
 
+from config.settings import DEFAULT_FROM_EMAIL
 from mailing_app.models import Attempt
 
 
@@ -11,7 +12,7 @@ def send_mailing(mailing):
             send_mail(
                 message.subject,
                 message.body,
-                'stpwn@yandex.ru',
+                DEFAULT_FROM_EMAIL,
                 [recipient.email],
                 fail_silently=False,
             )
@@ -22,11 +23,8 @@ def send_mailing(mailing):
                 server_response=status,
             )
         except Exception as e:
-            status = 'fail'
-            error_message = str(e)
-
             Attempt.objects.create(
                 mailing=mailing,
-                status=status,
-                server_response=error_message if status == 'fail' else 'OK'
+                status="fail",
+                server_response=str(e)
             )
